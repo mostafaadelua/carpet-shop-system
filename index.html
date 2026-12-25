@@ -4,50 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#dff3ff">
-<meta name="apple-mobile-web-app-title" content="نظام السجاد">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#e8f6fd">
+<meta name="apple-mobile-web-app-title" content="نظام السجاد">
 <link rel="apple-touch-icon" href="app-icon.png">
 <link rel="icon" type="image/png" href="app-icon.png">
 <title>نظام محل السجاد</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;background:#eef8ff;color:#17324a}
-header{background:linear-gradient(135deg,#dff3ff,#ffe9f3);padding:22px 16px;text-align:center}
-h1{margin:0;font-size:30px}header p{margin:6px 0 0;color:#567}
-main{max-width:760px;margin:auto;padding:14px}
-.card{background:#fff;border:1px solid #dcecf7;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #bcd9ee33}
-button{border:0;border-radius:14px;padding:13px 16px;font-size:17px;font-weight:700;cursor:pointer;background:#dff3ff;color:#17324a}
-button:active{transform:scale(.98)}.primary{background:#22a06b;color:#fff}.pink{background:#ffd6e7}.orange{background:#ffe2c2}.danger{background:#ffe0e0;color:#a11}
-#mic{width:100%;font-size:22px;padding:20px;background:#ffd6e7;border:3px solid #fff;box-shadow:0 5px 16px #e8a9c455}
-textarea,input,select{width:100%;padding:13px;border:1px solid #c9deee;border-radius:13px;font-size:17px;margin:6px 0;background:#fbfdff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{border-radius:16px;padding:14px;text-align:center}.stat b{display:block;font-size:25px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs .on{background:#17324a;color:#fff}
-.order{border:1px solid #e0edf6;border-radius:16px;padding:13px;margin:10px 0;background:#fbfdff}
-.order h3{margin:0 0 6px}.muted{color:#678}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}
-.small{font-size:14px;color:#567;line-height:1.7}.hidden{display:none}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f1ea;color:#14243c}
+header{background:linear-gradient(135deg,#e8f6fd,#ffffff 60%,#fdf3e3);color:#14243c;padding:24px 16px 18px;text-align:center;border-bottom:4px solid #c9a24b}
+h1{margin:0;font-size:32px;font-weight:900;letter-spacing:.2px}header p{margin:6px 0 0;color:#8a6d2f;font-weight:700}
+.badge{display:inline-block;margin-top:10px;background:#c9a24b;color:#14243c;font-weight:900;border-radius:999px;padding:4px 14px;font-size:14px}
+main{max-width:760px;margin:auto;padding:14px 14px 30px}
+.card{background:#fff;border:1px solid #e3dcc9;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 20px #14243c14}
+button{border:0;border-radius:14px;padding:13px 16px;font-size:17px;font-weight:800;cursor:pointer;background:#eef2f8;color:#14243c;font-family:inherit}
+button:active{transform:scale(.98)}.primary{background:#1e7d4f;color:#fff}.gold{background:#c9a24b;color:#14243c}.danger{background:#fbe3e3;color:#a11}
+#mic{width:100%;font-size:23px;font-weight:900;padding:22px;background:linear-gradient(135deg,#b3202f,#7d1420);color:#fff;border:3px solid #fff;box-shadow:0 8px 22px #b3202f55;border-radius:20px}
+textarea,input{width:100%;padding:13px;border:1.5px solid #cfd8e6;border-radius:13px;font-size:17px;margin:6px 0;background:#fbfcfe;font-family:inherit;color:#14243c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.stat{border-radius:16px;padding:14px;text-align:center;font-weight:800}.stat b{display:block;font-size:27px;font-weight:900}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs .on{background:#bfe6f7;color:#14243c}
+.order{border:1.5px solid #e3dcc9;border-radius:16px;padding:14px;margin:10px 0;background:#fffdf7}
+.order h3{margin:0 0 6px;font-size:20px}.muted{color:#5a6a80}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{background:#e8f6fd;color:#14243c;border-radius:14px;padding:12px}.tile span{display:block;color:#8a6d2f;font-size:13px;font-weight:800}.tile b{font-size:19px;word-break:break-word}
+.toggles{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.toggles label{flex:1;min-width:150px;background:#f4f1ea;border:1.5px solid #e3dcc9;border-radius:14px;padding:12px;font-weight:800;display:flex;gap:8px;align-items:center}
+.toggles input{width:auto;margin:0;transform:scale(1.4)}
+.meter{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fdf3d7,#fff8e6);color:#14243c;border:1.5px solid #e8d9ae;border-radius:16px;padding:14px}
+.meter b{font-size:19px}.meter input{width:90px;margin:0;text-align:center;font-weight:900;font-size:20px}
+.small{font-size:14px;color:#5a6a80;line-height:1.7}.hidden{display:none}
+footer{max-width:760px;margin:auto;padding:6px 18px 34px;text-align:left;color:#5c1f2e}
+footer .ar{font-size:19px;font-weight:900}footer .en{font-size:15px;font-weight:700;letter-spacing:.4px;color:#8a6d2f}
+#spoken{background:#eaf6ef;border:1.5px solid #bfe3cf;border-radius:14px;padding:12px;font-weight:800;margin-top:12px}
 @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header><h1>🧶 نظام محل السجاد</h1><p>اللي داخل واللي خارج — بالصوت أو الكتابة</p></header>
+<header><h1>🧶 نظام محل السجاد</h1><p>اللي داخل واللي خارج — بالصوت أو الكتابة</p><span class="badge">النسخة النهائية</span></header>
 <main>
 <section class="card">
+<div class="meter"><b>سعر المتر كام؟ تسعيرة المتر</b><input id="meterPrice" inputmode="decimal" value="13"><b>جنيه</b></div><p class="small" id="meterExample">مثال: 10 متر × 13 = 130 جنيه، ولو غيّرت سعر المتر الحساب هيتغيّر عليه.</p>
+</section>
+
+<section class="card">
 <button id="mic">🎤 اتكلم وأنا أكتب</button>
-<p class="small" id="hint">قول اسم العميل والقطع والحساب والمدفوع، والنظام هيكتبهم لك.</p>
 <textarea id="voiceText" rows="3" placeholder="الكلام هيظهر هنا، أو اكتبه بنفسك"></textarea>
-<button class="primary" style="width:100%" onclick="parseAndFill()">افهم وسجّل</button>
+<div id="tiles" class="tiles hidden"></div>
+<button class="primary" style="width:100%;margin-top:12px" onclick="parseAndFill()">افهم واكتب البيانات</button>
+<div class="toggles">
+<label><input type="checkbox" id="continuous"> تسجيل متواصل</label>
+<label><input type="checkbox" id="voiceConfirm" checked> تأكيد صوتي</label>
+</div>
+<div class="row"><button class="gold" onclick="tryVoice()">🔊 جرّب الصوت</button></div>
+<div id="spoken" class="hidden"></div>
 </section>
 
 <section class="card" id="formCard">
-<h2>مراجعة وحفظ</h2>
+<h2 style="margin-top:0">مراجعة وحفظ</h2>
 <input id="name" placeholder="اسم العميل">
 <input id="phone" inputmode="tel" placeholder="رقم الموبايل (اختياري)">
 <textarea id="items" rows="2" placeholder="القطع، كل قطعة في سطر"></textarea>
 <div class="grid">
+<input id="meters" inputmode="decimal" placeholder="عدد الأمتار (اختياري)">
 <input id="total" inputmode="decimal" placeholder="الحساب كله">
-<input id="paid" inputmode="decimal" placeholder="المدفوع">
 </div>
+<input id="paid" inputmode="decimal" placeholder="المدفوع">
+<p class="small" id="calcNote"></p>
 <button class="primary" style="width:100%" onclick="saveOrder()">💾 حفظ العميل والسجاد</button>
 </section>
 
@@ -63,32 +85,57 @@ textarea,input,select{width:100%;padding:13px;border:1px solid #c9deee;border-ra
 </section>
 
 <section class="card">
-<h2>نسخة احتياطية</h2>
+<h2 style="margin-top:0">نسخة احتياطية</h2>
 <p class="small">البيانات بتتحفظ على نفس الموبايل والمتصفح اللي بتفتح منه اللينك. نزّل نسخة احتياطية كل فترة عشان لو غيّرت الموبايل.</p>
 <div class="row">
 <button onclick="backup()">⬇️ تنزيل نسخة احتياطية</button>
-<label style="flex:1"><button style="width:100%" onclick="document.getElementById('restore').click()">⬆️ استرجاع نسخة</button></label>
+<button onclick="document.getElementById('restore').click()">⬆️ استرجاع نسخة</button>
 <input id="restore" type="file" accept=".json" class="hidden" onchange="restoreData(event)">
 </div>
 </section>
 </main>
+<footer><div class="ar">إسلام اليمني</div><div class="en">Islam El Yamani</div></footer>
 <script>
-let orders=[];
-try{orders=JSON.parse(localStorage.getItem('carpetShopOrders')||'[]')}catch(e){orders=[]}
+let orders=[];try{orders=JSON.parse(localStorage.getItem('carpetShopOrders')||'[]')}catch(e){orders=[]}
 let tab='in';
 const $=id=>document.getElementById(id);
-const numWords={'واحد':1,'واحدة':1,'اتنين':2,'اثنين':2,'تنين':2,'تلاتة':3,'ثلاثة':3,'اربعة':4,'أربعة':4,'خمسة':5,'ستة':6,'سبعة':7,'تمانية':8,'ثمانية':8,'تسعة':9,'عشرة':10};
-function norm(s){return (s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ً-ٟ]/g,'').trim()}
-function money(n){return Number(n||0).toLocaleString('ar-EG')}
-function persist(){try{localStorage.setItem('carpetShopOrders',JSON.stringify(orders));return true}catch(e){return false}}
-function parseVoice(raw){
+function norm(s){return (s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ً-ٟ]/g,'').replace(/[,،]/g,' ').trim()}
+function money(n){return Number(n||0).toLocaleString('en-US')}
+function persist(){try{localStorage.setItem('carpetShopOrders',JSON.stringify(orders))}catch(e){}}
+function meterPrice(){return +$('meterPrice').value||13}
+
+/*PARSER_START*/
+const DIGITS={'زيرو':0,'صفر':0,'واحد':1,'واحدة':1,'اتنين':2,'اثنين':2,'تنين':2,'تلاتة':3,'ثلاثة':3,'اربعة':4,'أربعة':4,'خمسة':5,'ستة':6,'سبعة':7,'تمانية':8,'ثمانية':8,'تسعة':9};
+const NUMS={...DIGITS,'عشرة':10,'عشر':10,'حداشر':11,'اتناشر':12,'تلتاشر':13,'اربعتاشر':14,'خمستاشر':15,'ستاشر':16,'سبعتاشر':17,'تمنتاشر':18,'تسعتاشر':19,'عشرين':20,'تلاتين':30,'اربعين':40,'أربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'تمانين':80,'ثمانين':80,'تسعين':90,'مية':100,'مائة':100,'مائتان':200,'متين':200,'تلتمية':300,'ثلاثمائة':300,'ربعمية':400,'خمسمية':500,'خمسمائة':500,'ستمية':600,'سبعمية':700,'تمنمية':800,'تسعمية':900,'الف':1000,'ألف':1000,'الفين':2000};
+function wordNum(w){if(w==null)return null;w=String(w).trim();if(/^\d+(\.\d+)?$/.test(w))return +w;return NUMS[w]!=null?NUMS[w]:null}
+function amountAfter(t,keys){
+ const re=new RegExp('(?:'+keys+')\\s*(?:كله|كامل)?\\s*(\\d+(?:\\.\\d+)?|'+Object.keys(NUMS).join('|')+')');
+ const m=t.match(re);return m?wordNum(m[1]):0;
+}
+function parseVoice(raw,price){
+ price=price||13;
  let t=' '+norm(raw)+' ';
- let total=0,paid=0;
- let m=t.match(/(?:الحساب|الاجمالي|الإجمالي|المبلغ)\s*(?:كله)?\s*(\d+(?:\.\d+)?)/); if(m)total=+m[1];
- m=t.match(/(?:دفع|المدفوع|عربون)\s*(\d+(?:\.\d+)?)/); if(m)paid=+m[1];
- let name='';
- m=t.match(/(?:العميل|الزبون)\s+([\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+){0,2}?)(?=\s+(?:جاب|جايب|عنده|معاه|مشاية|مشايتين|سجادة|سجادتين|الحساب|دفع)|$)/);
- if(m)name=m[1].trim();
+ let phone='';
+ let m=t.match(/(01\d{9})/); if(m)phone=m[1];
+ if(!phone){
+   const words=t.trim().split(/\s+/);let run=[];
+   for(const w of words){
+     if(DIGITS[w]!=null)run.push(String(DIGITS[w]));
+     else if(w==='عشرة'&&run.length)run.push('10');
+     else{if(run.join('').length>=10){phone=run.join('').slice(0,11);break}run=[]}
+   }
+   if(!phone&&run.join('').length>=10)phone=run.join('').slice(0,11);
+ }
+ let total=amountAfter(t,'الحساب|الاجمالي|الإجمالي|المبلغ');
+ let paid=0;
+ if(/ما دفعش|مدفعش|لسه ما دفع/.test(t))paid=0;else paid=amountAfter(t,'دفع|المدفوع|عربون');
+ let meters=0;
+ m=t.match(new RegExp('(\\d+(?:\\.\\d+)?|'+Object.keys(NUMS).join('|')+')\\s*(?:متر|أمتار|امتار)'));
+ if(m)meters=wordNum(m[1])||0;
+ let spokenPrice=0;
+ m=t.match(new RegExp('المتر\\s*(?:ب|بـ)?\\s*(\\d+(?:\\.\\d+)?|'+Object.keys(NUMS).join('|')+')'));
+ if(m)spokenPrice=wordNum(m[1])||0;
+ if(meters&&!total)total=meters*(spokenPrice||price);
  const kinds=[
   {re:/مشايتين/g,label:'مشاية',fixed:2},{re:/سجادتين/g,label:'سجادة',fixed:2},
   {re:/(\d+|واحد|واحدة|اتنين|اثنين|تلاتة|ثلاثة|اربعة|أربعة|خمسة|ستة|سبعة|تمانية|ثمانية|تسعة|عشرة)?\s*(مشايات|مشاية)/g,label:'مشاية'},
@@ -96,36 +143,83 @@ function parseVoice(raw){
   {re:/(\d+|واحد|واحدة|اتنين|اثنين|تلاتة|ثلاثة|اربعة|أربعة|خمسة|ستة|سبعة|تمانية|ثمانية|تسعة|عشرة)?\s*(حصيرة|حصير)/g,label:'حصيرة'}
  ];
  let items=[],used=[];
- kinds.forEach(k=>{
-   let mm; while((mm=k.re.exec(t))){
-     if(used.some(u=>mm.index<u[1]&&mm.index+mm[0].length>u[0]))continue;
-     used.push([mm.index,mm.index+mm[0].length]);
-     let q=k.fixed||(mm[1]?(isNaN(mm[1])?numWords[mm[1]]:+mm[1]):1);
-     let after=t.slice(mm.index+mm[0].length,mm.index+mm[0].length+28);
-     let desc=(after.match(/^\s+((?:حمرا|حمراء|زرقا|زرقاء|خضرا|خضراء|بيضا|بيضاء|سودا|سوداء|كبيرة|صغيرة|متوسطة)(?:\s+(?:كبيرة|صغيرة|متوسطة))?)/)||[])[1]||'';
-     items.push(q+' '+k.label+(desc?' '+desc:''));
+ kinds.forEach(k=>{let mm;while((mm=k.re.exec(t))){
+   if(used.some(u=>mm.index<u[1]&&mm.index+mm[0].length>u[0]))continue;
+   used.push([mm.index,mm.index+mm[0].length]);
+   let q=k.fixed||(mm[1]?wordNum(mm[1]):1);
+   items.push(q+' '+k.label);
+ }});
+ let name='';
+ m=t.match(/(?:العميل|الزبون|الاسم)\s+([\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+){0,2}?)(?=\s+(?:جاب|جايب|عنده|معاه|مشاية|مشايتين|سجادة|سجادتين|الحساب|دفع|رقم|زيرو|صفر|01)|$)/);
+ if(m)name=m[1].trim();
+ if(!name){
+   const stop=new Set(['جاب','جايب','الحساب','دفع','المدفوع','مشاية','مشايتين','سجادة','سجادتين','سجاد','حصيرة','متر','المتر','رقم','التليفون','الموبايل','زيرو','صفر',...Object.keys(NUMS)]);
+   const words=t.trim().split(/\s+/).filter(Boolean);const picked=[];
+   for(const w of words){
+     if(stop.has(w)||/^\d+$/.test(w))break;
+     if(/^[\u0600-\u06FF]+$/.test(w)&&picked.length<3)picked.push(w);else break;
    }
- });
- return{name,items,total,paid};
+   if(picked.length&&picked.join(' ').length>=2)name=picked.join(' ');
+ }
+ return{name,phone,items,total,paid,meters,spokenPrice};
+}
+/*PARSER_END*/
+
+function showTiles(p){
+ const rows=[['العميل',p.name],['رقم التليفون',p.phone],['القطع',p.items.join('، ')],['الحساب',p.total?money(p.total)+' جنيه':''],['المدفوع',p.paid?money(p.paid)+' جنيه':''],['الأمتار',p.meters?money(p.meters)+' متر':'']].filter(r=>r[1]);
+ $('tiles').className=rows.length?'tiles':'tiles hidden';
+ $('tiles').innerHTML=rows.map(r=>`<div class="tile"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('');
 }
 function parseAndFill(){
- const p=parseVoice($('voiceText').value);
+ const p=parseVoice($('voiceText').value,meterPrice());
  if(p.name)$('name').value=p.name;
+ if(p.phone)$('phone').value=p.phone;
  if(p.items.length)$('items').value=p.items.join('\n');
+ if(p.meters)$('meters').value=p.meters;
  if(p.total)$('total').value=p.total;
  if(p.paid)$('paid').value=p.paid;
+ showTiles(p);updateCalc();
  $('formCard').scrollIntoView({behavior:'smooth'});
- if(!p.name&&!p.items.length)alert('مش فهمت الاسم أو القطع، راجع الكلام أو اكتبهم في الخانات تحت.');
+ if(!p.name&&!p.items.length&&!p.phone)alert('مش فهمت الاسم أو القطع، راجع الكلام أو اكتبهم في الخانات تحت.');
+ return p;
 }
+$('voiceText').addEventListener('input',()=>showTiles(parseVoice($('voiceText').value,meterPrice())));
+function updateCalc(){
+ const m=+$('meters').value||0;
+ if(m){$('total').value=m*meterPrice();$('calcNote').textContent='الحساب اتحسب لوحده: تسعيرة المتر '+money(meterPrice())+' ج × '+money(m)+' متر = '+money(m*meterPrice())+' جنيه.'}
+ else $('calcNote').textContent='';
+}
+$('meters').addEventListener('input',updateCalc);
+$('meterPrice').addEventListener('input',()=>{try{localStorage.setItem('carpetMeterPrice',$('meterPrice').value)}catch(e){}updateCalc()});
+try{const sp=localStorage.getItem('carpetMeterPrice');if(sp)$('meterPrice').value=sp}catch(e){}
+['continuous','voiceConfirm'].forEach(id=>{
+ try{const v=localStorage.getItem('carpet_'+id);if(v!=null)$(id).checked=v==='1'}catch(e){}
+ $(id).addEventListener('change',()=>{try{localStorage.setItem('carpet_'+id,$(id).checked?'1':'0')}catch(e){}if(id==='continuous'&&$(id).checked)startMic()});
+});
+function egVoice(){
+ const vs=speechSynthesis.getVoices();
+ return vs.find(v=>/ar[-_]EG/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||null;
+}
+function speak(text){
+ const box=$('spoken');box.textContent='🔊 '+text;box.classList.remove('hidden');
+ if(!$('voiceConfirm').checked||!('speechSynthesis' in window))return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';u.rate=.88;const v=egVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}
+}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+function tryVoice(){const was=$('voiceConfirm').checked;$('voiceConfirm').checked=true;speak('تمام يا معلم، الصوت شغال بالعامية المصرية. سجلنا العميل، والحساب كله خمس مية جنيه، دفع متين، وباقي عليه تلت مية.');$('voiceConfirm').checked=was}
 function saveOrder(){
  const name=$('name').value.trim(),items=$('items').value.split('\n').map(x=>x.trim()).filter(Boolean);
  if(!name||!items.length){alert('اكتب اسم العميل والقطع الأول.');return}
- orders.unshift({id:Date.now(),name,phone:$('phone').value.trim(),items,total:+$('total').value||0,paid:+$('paid').value||0,status:'in',created:new Date().toISOString()});
- persist();['voiceText','name','phone','items','total','paid'].forEach(id=>$(id).value='');tab='in';render();
- alert('اتحفظ ✅');
+ const total=+$('total').value||0,paid=+$('paid').value||0,meters=+$('meters').value||0;
+ orders.unshift({id:Date.now(),name,phone:$('phone').value.trim(),items,meters,meterPrice:meterPrice(),total,paid,status:'in',created:new Date().toISOString()});
+ persist();
+ speak('تمام يا معلم، سجلنا '+name+'. الحساب كله '+money(total)+' جنيه، دفع '+money(paid)+'، وباقي عليه '+money(Math.max(0,total-paid))+'.');
+ ['voiceText','name','phone','items','meters','total','paid'].forEach(id=>$(id).value='');
+ showTiles({items:[]});updateCalc();tab='in';render();
+ if($('continuous').checked)setTimeout(startMic,600);
 }
 function setTab(x){tab=x;render()}
-function toggleStatus(id){const o=orders.find(x=>x.id===id);if(o){o.status=o.status==='in'?'out':'in';persist();render()}}
+function toggleStatus(id){const o=orders.find(x=>x.id===id);if(o){o.status=o.status==='in'?'out':'in';persist();render();if(o.status==='out')speak('تمام يا معلم، سلمنا حاجة '+o.name+'.')}}
 function payRest(id){const o=orders.find(x=>x.id===id);if(o){o.paid=o.total;persist();render()}}
 function removeOrder(id){if(confirm('متأكد إنك عايز تحذف العميل ده؟')){orders=orders.filter(x=>x.id!==id);persist();render()}}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -134,23 +228,24 @@ function render(){
  const inside=orders.filter(o=>o.status==='in'),outside=orders.filter(o=>o.status==='out');
  const rest=orders.reduce((s,o)=>s+Math.max(0,(o.total||0)-(o.paid||0)),0);
  $('stats').innerHTML=
-  `<div class="stat" style="background:#dcf7e8">🟢 داخل<b>${inside.length}</b></div>
-   <div class="stat" style="background:#ffe9d2">🟠 خارج<b>${outside.length}</b></div>
+  `<div class="stat" style="background:#dcf7e8">🟢 داخل<b>${money(inside.length)}</b></div>
+   <div class="stat" style="background:#ffe9d2">🟠 خارج<b>${money(outside.length)}</b></div>
    <div class="stat" style="background:#e2f0ff">💰 الباقي<b>${money(rest)}</b></div>
-   <div class="stat" style="background:#efe4ff">👥 العملاء<b>${orders.length}</b></div>`;
+   <div class="stat" style="background:#efe4ff">👥 العملاء<b>${money(orders.length)}</b></div>`;
  const q=norm($('search').value);
  const shown=orders.filter(o=>o.status===tab&&(!q||norm(o.name).includes(q)||norm(o.phone).includes(q)));
  $('list').innerHTML=shown.length?shown.map(o=>{
    const left=Math.max(0,(o.total||0)-(o.paid||0));
-   const wa=o.phone?`<button onclick="window.open('https://wa.me/${esc((o.phone.replace(/[^0-9]/g,'').replace(/^0/,'20')))}?text='+encodeURIComponent('أهلًا ${esc(o.name)}، حاجتك جاهزة في محل السجاد.'))">واتساب: حاجتك جاهزة</button>`:'';
+   const wa=o.phone?`<button onclick="window.open('https://wa.me/${esc(o.phone.replace(/[^0-9]/g,'').replace(/^0/,'20'))}?text='+encodeURIComponent('أهلًا ${esc(o.name)}، حاجتك جاهزة في محل السجاد.'))">واتساب: حاجتك جاهزة</button>`:'';
+   const calc=o.meters?`<br>تسعيرة المتر ${money(o.meterPrice||13)} ج × ${money(o.meters)} متر`:'';
    return `<div class="order"><h3>${esc(o.name)}</h3>
    <div>${o.items.map(esc).join('<br>')}</div>
-   <p class="muted">الحساب: ${money(o.total)} — المدفوع: ${money(o.paid)} — الباقي: <b>${money(left)}</b>${o.phone?'<br>📱 '+esc(o.phone):''}</p>
+   <p class="muted">الحساب: ${money(o.total)} — المدفوع: ${money(o.paid)} — الباقي: <b>${money(left)}</b>${calc}${o.phone?'<br>📱 '+esc(o.phone):''}</p>
    <div class="row">
-     <button class="${o.status==='in'?'orange':''}" onclick="toggleStatus(${o.id})">${o.status==='in'?'تسليم الكل':'رجّعه داخل'}</button>
+     <button class="${o.status==='in'?'gold':''}" onclick="toggleStatus(${o.id})">${o.status==='in'?'تسليم الكل':'رجّعه داخل'}</button>
      ${left?`<button class="primary" onclick="payRest(${o.id})">دفع الباقي</button>`:''}
      ${wa}<button class="danger" onclick="removeOrder(${o.id})">حذف</button>
-   </div></div>`}).join(''):'<p class="muted" style="text-align:center;padding:18px">مفيش حاجة هنا لسه.</p>';
+   </div></div>`}).join(''):'<p class="muted" style="text-align:center;padding:18px">'+(q?'مفيش نتيجة للبحث ده.':(tab==='in'?'مفيش حاجة داخل لسه. سجّل أول عميل بالصوت أو الكتابة.':'مفيش حاجة اتسلّمت لسه.'))+'</p>';
 }
 function backup(){
  const blob=new Blob([JSON.stringify(orders,null,2)],{type:'application/json'});
@@ -161,20 +256,25 @@ function restoreData(e){
  r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;orders=d;persist();render();alert('رجعت النسخة الاحتياطية ✅')}catch(_){alert('الملف ده مش نسخة احتياطية صحيحة.')}};
  r.readAsText(f);
 }
-$('mic').onclick=()=>{
+function startMic(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){
+   $('mic').textContent='🎤 اتكلم من الكيبورد';
    $('voiceText').focus();
-   $('hint').textContent='على الآيفون: دوس علامة الميكروفون اللي في لوحة المفاتيح وقول اسم العميل والقطع والحساب، وبعدين دوس «افهم وسجّل». لو العلامة مش ظاهرة فعّل الإملاء من إعدادات الآيفون.';
    return;
  }
- const rec=new SR();rec.lang='ar-EG';rec.interimResults=false;
+ const rec=new SR();rec.lang='ar-EG';rec.interimResults=true;
  $('mic').textContent='🔴 بسمعك… اتكلم دلوقتي';
- rec.onresult=e=>{$('voiceText').value=e.results[0][0].transcript;parseAndFill()};
- rec.onerror=()=>{$('voiceText').focus();$('hint').textContent='الميكروفون المباشر مش متاح هنا. دوس خانة الكلام واستخدم علامة الميكروفون في لوحة مفاتيح الموبايل، وبعدين «افهم وسجّل».'};
- rec.onend=()=>{$('mic').textContent='🎤 اتكلم وأنا أكتب'};
- rec.start();
-};
+ rec.onresult=e=>{
+   let txt='';for(const r of e.results)txt+=r[0].transcript;
+   $('voiceText').value=txt;showTiles(parseVoice(txt,meterPrice()));
+   if(e.results[e.results.length-1].isFinal)parseAndFill();
+ };
+ rec.onerror=()=>{$('mic').textContent='🎤 اتكلم من الكيبورد';$('voiceText').focus()};
+ rec.onend=()=>{if($('mic').textContent.includes('بسمعك'))$('mic').textContent='🎤 اتكلم وأنا أكتب'};
+ try{rec.start()}catch(e){$('voiceText').focus()}
+}
+$('mic').onclick=startMic;
 render();
 </script>
 </body>
