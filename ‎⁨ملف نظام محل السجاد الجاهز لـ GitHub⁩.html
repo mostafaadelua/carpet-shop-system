@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#dff3ff">
+<title>نظام محل السجاد</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;background:#eef8ff;color:#17324a}
+header{background:linear-gradient(135deg,#dff3ff,#ffe9f3);padding:22px 16px;text-align:center}
+h1{margin:0;font-size:30px}header p{margin:6px 0 0;color:#567}
+main{max-width:760px;margin:auto;padding:14px}
+.card{background:#fff;border:1px solid #dcecf7;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #bcd9ee33}
+button{border:0;border-radius:14px;padding:13px 16px;font-size:17px;font-weight:700;cursor:pointer;background:#dff3ff;color:#17324a}
+button:active{transform:scale(.98)}.primary{background:#22a06b;color:#fff}.pink{background:#ffd6e7}.orange{background:#ffe2c2}.danger{background:#ffe0e0;color:#a11}
+#mic{width:100%;font-size:22px;padding:20px;background:#ffd6e7;border:3px solid #fff;box-shadow:0 5px 16px #e8a9c455}
+textarea,input,select{width:100%;padding:13px;border:1px solid #c9deee;border-radius:13px;font-size:17px;margin:6px 0;background:#fbfdff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{border-radius:16px;padding:14px;text-align:center}.stat b{display:block;font-size:25px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs .on{background:#17324a;color:#fff}
+.order{border:1px solid #e0edf6;border-radius:16px;padding:13px;margin:10px 0;background:#fbfdff}
+.order h3{margin:0 0 6px}.muted{color:#678}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}
+.small{font-size:14px;color:#567;line-height:1.7}.hidden{display:none}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>🧶 نظام محل السجاد</h1><p>اللي داخل واللي خارج — بالصوت أو الكتابة</p></header>
+<main>
+<section class="card">
+<button id="mic">🎤 اتكلم وأنا أكتب</button>
+<p class="small" id="hint">قول اسم العميل والقطع والحساب والمدفوع، والنظام هيكتبهم لك.</p>
+<textarea id="voiceText" rows="3" placeholder="الكلام هيظهر هنا، أو اكتبه بنفسك"></textarea>
+<button class="primary" style="width:100%" onclick="parseAndFill()">افهم وسجّل</button>
+</section>
+
+<section class="card" id="formCard">
+<h2>مراجعة وحفظ</h2>
+<input id="name" placeholder="اسم العميل">
+<input id="phone" inputmode="tel" placeholder="رقم الموبايل (اختياري)">
+<textarea id="items" rows="2" placeholder="القطع، كل قطعة في سطر"></textarea>
+<div class="grid">
+<input id="total" inputmode="decimal" placeholder="الحساب كله">
+<input id="paid" inputmode="decimal" placeholder="المدفوع">
+</div>
+<button class="primary" style="width:100%" onclick="saveOrder()">💾 حفظ العميل والسجاد</button>
+</section>
+
+<section class="stats" id="stats"></section>
+
+<section class="card">
+<input id="search" placeholder="🔎 ابحث بالاسم أو الرقم" oninput="render()">
+<div class="tabs">
+<button id="tabIn" class="on" onclick="setTab('in')">🟢 اللي داخل</button>
+<button id="tabOut" onclick="setTab('out')">🟠 اللي خارج / اتسلّم</button>
+</div>
+<div id="list"></div>
+</section>
+
+<section class="card">
+<h2>نسخة احتياطية</h2>
+<p class="small">البيانات بتتحفظ على نفس الموبايل والمتصفح اللي بتفتح منه اللينك. نزّل نسخة احتياطية كل فترة عشان لو غيّرت الموبايل.</p>
+<div class="row">
+<button onclick="backup()">⬇️ تنزيل نسخة احتياطية</button>
+<label style="flex:1"><button style="width:100%" onclick="document.getElementById('restore').click()">⬆️ استرجاع نسخة</button></label>
+<input id="restore" type="file" accept=".json" class="hidden" onchange="restoreData(event)">
+</div>
+</section>
+</main>
+<script>
+let orders=[];
+try{orders=JSON.parse(localStorage.getItem('carpetShopOrders')||'[]')}catch(e){orders=[]}
+let tab='in';
+const $=id=>document.getElementById(id);
+const numWords={'واحد':1,'واحدة':1,'اتنين':2,'اثنين':2,'تنين':2,'تلاتة':3,'ثلاثة':3,'اربعة':4,'أربعة':4,'خمسة':5,'ستة':6,'سبعة':7,'تمانية':8,'ثمانية':8,'تسعة':9,'عشرة':10};
+function norm(s){return (s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ً-ٟ]/g,'').trim()}
+function money(n){return Number(n||0).toLocaleString('ar-EG')}
+function persist(){try{localStorage.setItem('carpetShopOrders',JSON.stringify(orders));return true}catch(e){return false}}
+function parseVoice(raw){
+ let t=' '+norm(raw)+' ';
+ let total=0,paid=0;
+ let m=t.match(/(?:الحساب|الاجمالي|الإجمالي|المبلغ)\s*(?:كله)?\s*(\d+(?:\.\d+)?)/); if(m)total=+m[1];
+ m=t.match(/(?:دفع|المدفوع|عربون)\s*(\d+(?:\.\d+)?)/); if(m)paid=+m[1];
+ let name='';
+ m=t.match(/(?:العميل|الزبون)\s+([\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+){0,2}?)(?=\s+(?:جاب|جايب|عنده|معاه|مشاية|مشايتين|سجادة|سجادتين|الحساب|دفع)|$)/);
+ if(m)name=m[1].trim();
+ const kinds=[
+  {re:/مشايتين/g,label:'مشاية',fixed:2},{re:/سجادتين/g,label:'سجادة',fixed:2},
+  {re:/(\d+|واحد|واحدة|اتنين|اثنين|تلاتة|ثلاثة|اربعة|أربعة|خمسة|ستة|سبعة|تمانية|ثمانية|تسعة|عشرة)?\s*(مشايات|مشاية)/g,label:'مشاية'},
+  {re:/(\d+|واحد|واحدة|اتنين|اثنين|تلاتة|ثلاثة|اربعة|أربعة|خمسة|ستة|سبعة|تمانية|ثمانية|تسعة|عشرة)?\s*(سجادات|سجادة|سجاد)/g,label:'سجادة'},
+  {re:/(\d+|واحد|واحدة|اتنين|اثنين|تلاتة|ثلاثة|اربعة|أربعة|خمسة|ستة|سبعة|تمانية|ثمانية|تسعة|عشرة)?\s*(حصيرة|حصير)/g,label:'حصيرة'}
+ ];
+ let items=[],used=[];
+ kinds.forEach(k=>{
+   let mm; while((mm=k.re.exec(t))){
+     if(used.some(u=>mm.index<u[1]&&mm.index+mm[0].length>u[0]))continue;
+     used.push([mm.index,mm.index+mm[0].length]);
+     let q=k.fixed||(mm[1]?(isNaN(mm[1])?numWords[mm[1]]:+mm[1]):1);
+     let after=t.slice(mm.index+mm[0].length,mm.index+mm[0].length+28);
+     let desc=(after.match(/^\s+((?:حمرا|حمراء|زرقا|زرقاء|خضرا|خضراء|بيضا|بيضاء|سودا|سوداء|كبيرة|صغيرة|متوسطة)(?:\s+(?:كبيرة|صغيرة|متوسطة))?)/)||[])[1]||'';
+     items.push(q+' '+k.label+(desc?' '+desc:''));
+   }
+ });
+ return{name,items,total,paid};
+}
+function parseAndFill(){
+ const p=parseVoice($('voiceText').value);
+ if(p.name)$('name').value=p.name;
+ if(p.items.length)$('items').value=p.items.join('\n');
+ if(p.total)$('total').value=p.total;
+ if(p.paid)$('paid').value=p.paid;
+ $('formCard').scrollIntoView({behavior:'smooth'});
+ if(!p.name&&!p.items.length)alert('مش فهمت الاسم أو القطع، راجع الكلام أو اكتبهم في الخانات تحت.');
+}
+function saveOrder(){
+ const name=$('name').value.trim(),items=$('items').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ if(!name||!items.length){alert('اكتب اسم العميل والقطع الأول.');return}
+ orders.unshift({id:Date.now(),name,phone:$('phone').value.trim(),items,total:+$('total').value||0,paid:+$('paid').value||0,status:'in',created:new Date().toISOString()});
+ persist();['voiceText','name','phone','items','total','paid'].forEach(id=>$(id).value='');tab='in';render();
+ alert('اتحفظ ✅');
+}
+function setTab(x){tab=x;render()}
+function toggleStatus(id){const o=orders.find(x=>x.id===id);if(o){o.status=o.status==='in'?'out':'in';persist();render()}}
+function payRest(id){const o=orders.find(x=>x.id===id);if(o){o.paid=o.total;persist();render()}}
+function removeOrder(id){if(confirm('متأكد إنك عايز تحذف العميل ده؟')){orders=orders.filter(x=>x.id!==id);persist();render()}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('tabIn').className=tab==='in'?'on':'';$('tabOut').className=tab==='out'?'on':'';
+ const inside=orders.filter(o=>o.status==='in'),outside=orders.filter(o=>o.status==='out');
+ const rest=orders.reduce((s,o)=>s+Math.max(0,(o.total||0)-(o.paid||0)),0);
+ $('stats').innerHTML=
+  `<div class="stat" style="background:#dcf7e8">🟢 داخل<b>${inside.length}</b></div>
+   <div class="stat" style="background:#ffe9d2">🟠 خارج<b>${outside.length}</b></div>
+   <div class="stat" style="background:#e2f0ff">💰 الباقي<b>${money(rest)}</b></div>
+   <div class="stat" style="background:#efe4ff">👥 العملاء<b>${orders.length}</b></div>`;
+ const q=norm($('search').value);
+ const shown=orders.filter(o=>o.status===tab&&(!q||norm(o.name).includes(q)||norm(o.phone).includes(q)));
+ $('list').innerHTML=shown.length?shown.map(o=>{
+   const left=Math.max(0,(o.total||0)-(o.paid||0));
+   const wa=o.phone?`<button onclick="window.open('https://wa.me/${esc((o.phone.replace(/[^0-9]/g,'').replace(/^0/,'20')))}?text='+encodeURIComponent('أهلًا ${esc(o.name)}، حاجتك جاهزة في محل السجاد.'))">واتساب: حاجتك جاهزة</button>`:'';
+   return `<div class="order"><h3>${esc(o.name)}</h3>
+   <div>${o.items.map(esc).join('<br>')}</div>
+   <p class="muted">الحساب: ${money(o.total)} — المدفوع: ${money(o.paid)} — الباقي: <b>${money(left)}</b>${o.phone?'<br>📱 '+esc(o.phone):''}</p>
+   <div class="row">
+     <button class="${o.status==='in'?'orange':''}" onclick="toggleStatus(${o.id})">${o.status==='in'?'تسليم الكل':'رجّعه داخل'}</button>
+     ${left?`<button class="primary" onclick="payRest(${o.id})">دفع الباقي</button>`:''}
+     ${wa}<button class="danger" onclick="removeOrder(${o.id})">حذف</button>
+   </div></div>`}).join(''):'<p class="muted" style="text-align:center;padding:18px">مفيش حاجة هنا لسه.</p>';
+}
+function backup(){
+ const blob=new Blob([JSON.stringify(orders,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='carpet-shop-backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+function restoreData(e){
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;orders=d;persist();render();alert('رجعت النسخة الاحتياطية ✅')}catch(_){alert('الملف ده مش نسخة احتياطية صحيحة.')}};
+ r.readAsText(f);
+}
+$('mic').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+   $('voiceText').focus();
+   $('hint').textContent='على الآيفون: دوس علامة الميكروفون اللي في لوحة المفاتيح وقول اسم العميل والقطع والحساب، وبعدين دوس «افهم وسجّل». لو العلامة مش ظاهرة فعّل الإملاء من إعدادات الآيفون.';
+   return;
+ }
+ const rec=new SR();rec.lang='ar-EG';rec.interimResults=false;
+ $('mic').textContent='🔴 بسمعك… اتكلم دلوقتي';
+ rec.onresult=e=>{$('voiceText').value=e.results[0][0].transcript;parseAndFill()};
+ rec.onerror=()=>{$('voiceText').focus();$('hint').textContent='الميكروفون المباشر مش متاح هنا. دوس خانة الكلام واستخدم علامة الميكروفون في لوحة مفاتيح الموبايل، وبعدين «افهم وسجّل».'};
+ rec.onend=()=>{$('mic').textContent='🎤 اتكلم وأنا أكتب'};
+ rec.start();
+};
+render();
+</script>
+</body>
+</html>
